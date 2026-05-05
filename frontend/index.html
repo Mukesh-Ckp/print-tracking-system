@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Print Tracking · CKP Workspace</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div class="page">
+      <header class="header-row">
+        <div class="header-left">
+          <div class="brand" aria-label="CKP Workspace">
+            <img
+              class="brand-logo"
+              src="assets/ckp-logo.png"
+              width="152"
+              height="60"
+              alt="CKP Workspace"
+            />
+            <div class="brand-text">
+              <div class="brand-company">CKP Workspace</div>
+              <h1>Print tracking</h1>
+            </div>
+          </div>
+        </div>
+        <div class="header-right" aria-label="Notifications and actions">
+          <div class="notify-wrap" id="notifyWrap">
+            <button
+              type="button"
+              id="btnNotify"
+              class="btn-notify"
+              aria-label="Open notifications"
+              aria-expanded="false"
+              aria-controls="notifyPanel"
+            >
+              <svg
+                class="notify-bell-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                width="22"
+                height="22"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"
+                />
+              </svg>
+              <span id="notifyBadge" class="notify-badge" hidden aria-live="polite">0</span>
+            </button>
+            <div id="notifyPanel" class="notify-panel" role="region" aria-label="Notification list" hidden>
+              <div class="notify-panel-head">
+                <span class="notify-panel-title">Notifications</span>
+                <button
+                  type="button"
+                  id="btnNotifyClose"
+                  class="notify-panel-close"
+                  aria-label="Close notifications"
+                >
+                  ×
+                </button>
+              </div>
+              <ul id="notifyList" class="notify-list"></ul>
+              <p id="notifyEmpty" class="notify-empty">No notifications yet.</p>
+            </div>
+          </div>
+          <button id="btnDownload" type="button" class="btn btn-icon" title="Download Excel (CSV)">
+            ⬇ <span class="btn-icon-label">Download</span>
+          </button>
+          <button id="btnRefresh" type="button" class="btn btn-icon" title="Refresh data">
+            🔄 <span class="btn-icon-label">Refresh</span>
+          </button>
+          <button id="btnLogout" type="button" class="btn">Log out</button>
+        </div>
+      </header>
+
+      <section class="toolbar card filter-card" aria-label="Search and filters">
+        <div class="field field-grow">
+          <label for="filterUser">Search logs…</label>
+          <input id="filterUser" type="search" placeholder="Name, printer, or text…" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="filterDate">Date [dd/mm/yyyy]</label>
+          <input id="filterDate" type="date" />
+          <p class="hint field-hint">Filters one civil day in India (IST, Asia/Kolkata).</p>
+        </div>
+        <div class="filter-actions-row">
+          <button id="btnApply" type="button" class="btn primary">Apply</button>
+          <button id="btnReset" type="button" class="btn">Reset</button>
+        </div>
+
+        <details class="advanced-block" id="advancedPanel">
+          <summary class="advanced-summary">Advanced ▼</summary>
+          <div class="advanced-inner">
+            <div class="field">
+              <label for="filterDevice">Device name contains…</label>
+              <input id="filterDevice" type="search" placeholder="Computer name…" autocomplete="off" />
+            </div>
+
+            <div class="quota-block">
+              <p class="quota-heading">Monthly page limit (IST calendar month)</p>
+              <div class="field">
+                <label for="quotaUser">Person</label>
+                <select id="quotaUser">
+                  <option value="">Choose someone who has printed…</option>
+                </select>
+                <p class="hint field-hint">List updates after each refresh. Pick a name, then set or remove a limit.</p>
+              </div>
+              <div class="field">
+                <label for="quotaManual">Or type Windows sign-in name</label>
+                <input id="quotaManual" type="text" placeholder="e.g. jdoe (no spaces)" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="quotaLimit">Max pages this month</label>
+                <input id="quotaLimit" type="number" min="1" placeholder="e.g. 100" />
+              </div>
+              <div class="actions quota-actions">
+                <button id="btnSaveQuota" type="button" class="btn primary">Save limit</button>
+                <button id="btnClearQuota" type="button" class="btn">Remove limit</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="card table-wrap">
+        <div id="status" class="status" aria-live="polite">Loading…</div>
+        <div id="groupsContainer" class="groups-container"></div>
+      </section>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

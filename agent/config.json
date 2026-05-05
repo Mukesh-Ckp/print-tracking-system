@@ -1,0 +1,11 @@
+{
+  "api_base_url": "http://127.0.0.1:8000",
+  "poll_interval_seconds": 2,
+  "default_print_type": "Monochrome, Single-Sided (Simplex)",
+  "monitor_only_printers_containing": "",
+  "printer_ip_defaults": {
+    "HP Smart Tank 660-670": "192.168.1.131",
+    "HP Smart Tank 660-670 series": "192.168.1.131",
+    "12607E": "192.168.1.131"
+  }
+}
